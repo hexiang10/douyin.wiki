@@ -24,7 +24,7 @@
 5.  查询个人搜索记录
     
 
-## 首先配置好redis数据源等等基础
+## 1、首先配置好redis数据源等等基础
 
 最后贴上核心的 服务层的代码 ：
 
@@ -178,7 +178,7 @@ public class RedisServiceImpl implements RedisService {
 
 核心的部分写完了，剩下的需要你自己将如上方法融入到你自己的代码中就行了。
 
-## 代码实现过滤不雅文字功能
+## 2、代码实现过滤不雅文字功能
 
 在springboot 里面写一个配置类加上`@Configuration`注解，在项目启动的时候加载一下，代码如下：
 
