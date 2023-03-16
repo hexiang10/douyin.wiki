@@ -109,7 +109,7 @@
 
 #### 1.时间戳转化为LocalDateTime
 
-```auto
+```java
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -129,7 +129,7 @@ public class LocalDateTimeConvertUtil {
 
 #### 2.RedisKey处理类
 
-```auto
+```java
 public class RedisKeyUtils {
     /**
      *
@@ -160,7 +160,7 @@ public class RedisKeyUtils {
 
 ##### 2.3 DTO
 
-```auto
+```java
 // UserLikesDTO.java
 @Data
 @AllArgsConstructor
@@ -187,7 +187,7 @@ public class UserLikeCountDTO {
 1.  interface
     
 
-```auto
+```java
 // RedisService.java
 
 import com.csu.edu.redisLikeDemo.domain.DTO.UserLikeCountDTO;
@@ -249,7 +249,7 @@ public interface RedisService {
 2.  implement
     
 
-```auto
+```java
 import com.csu.edu.redisLikeDemo.common.CONSTANT;
 import com.csu.edu.redisLikeDemo.domain.DTO.UserLikeCountDTO;
 import com.csu.edu.redisLikeDemo.domain.DTO.UserLikesDTO;
@@ -372,7 +372,7 @@ public class RedisServiceImpl implements RedisService {
 1.  controller
     
 
-```auto
+```java
 import com.csu.edu.redisLikeDemo.common.CommonResponse;
 import com.csu.edu.redisLikeDemo.service.LikeService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -419,7 +419,7 @@ public class LikeController {
 
 #### 1.1 数据库设计
 
-```auto
+```sql
 # 浏览内容表
 DROP TABLE IF EXISTS `view_item`;
 CREATE TABLE `view_item`  (
@@ -525,7 +525,7 @@ CREATE TABLE `user_likes`  (
 
 使用 `Quartz redis` 定时任务持久化存储到数据库
 
-```auto
+```xml
 <!-- Quartz redis定时任务持久化存储到数据库 -->
 <dependency>
     <groupId>org.springframework.boot</groupId>
@@ -537,7 +537,7 @@ CREATE TABLE `user_likes`  (
 
 #### 2.1Bean
 
-```auto
+```java
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -564,7 +564,7 @@ public class UserLikes {
 }
 ```
 
-```auto
+```java
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -599,7 +599,7 @@ public class ViewItem {
 1.  interface
     
 
-```auto
+```java
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.csu.edu.redisLikeDemo.domain.UserLikes;
 
@@ -656,7 +656,7 @@ public interface DBService {
 2.  implement
     
 
-```auto
+```java
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -834,7 +834,7 @@ public class DBServiceImpl implements DBService {
 
 #### 3.1 定时任务
 
-```auto
+```java
 import com.csu.edu.redisLikeDemo.service.DBService; 
 import lombok.extern.slf4j.Slf4j;
 import org.quartz.JobExecutionContext;
@@ -872,7 +872,7 @@ public class CronUtil extends QuartzJobBean {
 
 设置每两个小时更新一次数据库
 
-```auto
+```java
 import com.csu.edu.redisLikeDemo.util.CronUtil;
 import org.quartz.*;
 import org.springframework.context.annotation.Bean;
