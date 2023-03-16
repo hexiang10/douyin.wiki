@@ -33,7 +33,7 @@
 
 这个数据库表的结构比较简单，主要记录了用户id、用户关注的id和关注状态。
 
-```auto
+```sql
 CREATE TABLE `t_follow` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) DEFAULT NULL COMMENT '当前登录用户的id',
@@ -51,7 +51,7 @@ CREATE TABLE `t_follow` (
 
 pom依赖如下：
 
-```auto
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -109,7 +109,7 @@ pom依赖如下：
 
 springboot配置如下：
 
-```auto
+```yaml
 server:
   port: 7004 # 端口
 
@@ -161,7 +161,7 @@ logging:
 
 redis配置类：
 
-```auto
+```java
 package com.zjq.seckill.config;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
@@ -234,7 +234,7 @@ Mapper比较简单主要是查询关注信息、添加关注信息、取关或�
 
 ### Service层实现
 
-```auto
+```java
 package com.zjq.seckill.service;
 
 import cn.hutool.core.bean.BeanUtil;
@@ -378,7 +378,7 @@ public class FollowService {
 
 ### Controller实现
 
-```auto
+```java
 package com.zjq.seckill.controller;
 
 
@@ -423,7 +423,7 @@ public class FollowController {
 
 ### 网关配置路由规则
 
-```auto
+```yaml
 spring:
   application:
     name: ms-gateway
@@ -475,7 +475,7 @@ spring:
 
 ### Controller添加方法
 
-```auto
+```java
     /**
      * 共同关注列表
      *
@@ -492,7 +492,7 @@ spring:
 
 ### Service添加方法
 
-```auto
+```java
     /**
      * 共同关注列表
      *
@@ -539,7 +539,7 @@ spring:
 
 Controller:
 
-```auto
+```java
     /**
      * 根据 ids 查询用户信息
      *
@@ -555,7 +555,7 @@ Controller:
 
 Service：
 
-```auto
+```java
     /**
      * 根据 ids 查询食客信息
      *
@@ -572,7 +572,7 @@ Service：
 
 Mapper:
 
-```auto
+```java
     /**
      * 根据 ID 集合查询多个食客信息
      * @param ids
