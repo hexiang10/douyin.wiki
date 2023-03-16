@@ -28,7 +28,7 @@
 
 最后贴上核心的 服务层的代码 ：
 
-```auto
+```java
 package com.****.****.****.user;
  
 import com.jianlet.service.user.RedisService;
@@ -182,7 +182,7 @@ public class RedisServiceImpl implements RedisService {
 
 在springboot 里面写一个配置类加上`@Configuration`注解，在项目启动的时候加载一下，代码如下：
 
-```auto
+```java
 package com.***.***.interceptor;
  
 import org.springframework.context.annotation.Configuration;
@@ -272,7 +272,7 @@ public class SensitiveWordInit {
 
 然后这是工具类代码 ：
 
-```auto
+```java
 package com.***.***.interceptor;
  
 import java.io.IOException;
@@ -410,7 +410,7 @@ public class SensitiveFilter {
 
 在你代码的controller层直接调用方法判断即可：
 
-```auto
+```java
 //非法敏感词汇判断
 SensitiveFilter filter = SensitiveFilter.getInstance();
 int n = filter.CheckSensitiveWord(searchkey,0,1);
@@ -422,7 +422,7 @@ if(n > 0){ //存在非法字符
 
 也可将敏感文字替换\*等字符 ：
 
-```auto
+```java
 SensitiveFilter filter = SensitiveFilter.getInstance();
 String text = "敏感文字";
 String x = filter.replaceSensitiveWord(text, 1, "*");
