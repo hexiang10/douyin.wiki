@@ -278,4 +278,4 @@ docker run -d --net=host --name douyin-comment -p 8085:8085 douyin-comment:lates
 ![在这里插入图片描述](https://img-blog.csdnimg.cn/85060764129e408a8ce09acbc9cd73e5.png)
 ![在这里插入图片描述](https://img-blog.csdnimg.cn/b66d5459b05e46f48d8092d37b4d4beb.png)
 
-⚠本项目的nacos 升级了版本：V2.0.3-->V 2.1.0
+⚠本项目的nacos 升级了版本：V2.0.3-->V2.1.0
